@@ -1,4 +1,4 @@
-/* manometer-originator-kit 1.0.2 · Apache-2.0 · https://manometer.bet/open-source.html */
+/* manometer-originator-kit 1.0.3 · Apache-2.0 · https://manometer.bet/open-source.html */
 (function (root) {
 "use strict";
 var __m = {}, __c = {};
@@ -85,7 +85,8 @@ __m["../lib/feed-core.js"] = function (module, exports, require) {
   var FEED_SPORTS = ["fb", "basket", "tennis", "cs2", "icehockey", "volleyball", "amfootball", "baseball", "handball"];
   var FEED_MARKETS = {
     fb: {
-      "1x2":   { scopes: ["match"], unit: null,     needsLine: false, sels: ["1", "X", "2"] },
+      // 16.12.2026: h1 = result of the 1st half only (Pinnacle period 1). Settled on the half-time score; abandoned after half-time still counts.
+      "1x2":   { scopes: ["match", "h1"], unit: null, needsLine: false, sels: ["1", "X", "2"] },
       "ah":    { scopes: ["match"], unit: "goals",  needsLine: true,  sels: ["home", "away"] },
       "total": { scopes: ["match"], unit: "goals",  needsLine: true,  sels: ["over", "under"] }
     },
