@@ -1,4 +1,4 @@
-/* manometer-originator-kit 1.0.3 · Apache-2.0 · https://manometer.bet/open-source.html */
+/* manometer-originator-kit 1.0.4 · Apache-2.0 · https://manometer.bet/open-source.html */
 (function (root) {
 "use strict";
 var __m = {}, __c = {};
@@ -92,7 +92,8 @@ __m["../lib/feed-core.js"] = function (module, exports, require) {
     },
     basket: {
       // otIncluded flag lives on the proposal (basket books differ: incl. OT vs regulation)
-      "ml":     { scopes: ["match"], unit: null,     needsLine: false, sels: ["home", "away"] },
+      // 16.12.2026: h1 = 1st half only (Pinnacle period 1), two-way; settled on the half-time score, a tied half is void (stake back).
+      "ml":     { scopes: ["match", "h1"], unit: null,     needsLine: false, sels: ["home", "away"] },
       "spread": { scopes: ["match"], unit: "points", needsLine: true,  sels: ["home", "away"] },
       "total":  { scopes: ["match"], unit: "points", needsLine: true,  sels: ["over", "under"] }
     },
@@ -114,7 +115,8 @@ __m["../lib/feed-core.js"] = function (module, exports, require) {
     // Match winner only, like the Pinnacle moneyline.
     icehockey:  { "ml": { scopes: ["match"], unit: null, needsLine: false, sels: ["home", "away"] } },
     volleyball: { "ml": { scopes: ["match"], unit: null, needsLine: false, sels: ["home", "away"] } },
-    amfootball: { "ml": { scopes: ["match"], unit: null, needsLine: false, sels: ["home", "away"] } },
+    // 16.12.2026: American football ml also h1 (1st half, Pinnacle period 1, two-way; a tied half is void).
+    amfootball: { "ml": { scopes: ["match", "h1"], unit: null, needsLine: false, sels: ["home", "away"] } },
     baseball:   { "ml": { scopes: ["match"], unit: null, needsLine: false, sels: ["home", "away"] } },
     // Result after regular time (1X2 at the book), home or away only; a draw loses. Pinnacle prices handball draw-no-bet,
     // so fairOdds must already be the 3-way fair of that side (DNB fair divided by 1 - draw share).
